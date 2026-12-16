@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">SilentZone</string>
+    <string name="nav_dashboard">Telemetry</string>
+    <string name="nav_history">Event Log</string>
+    <string name="nav_settings">Settings</string>
+    <string name="notification_channel_name">SilentZone Monitoring</string>
+    <string name="notification_channel_desc">Continuous ESP32 BLE proximity monitoring status</string>
+    <string name="notification_title_active">SilentZone Monitoring Active</string>
+    <string name="notification_action_stop">Stop</string>
+</resources>

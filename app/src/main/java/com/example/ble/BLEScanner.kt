@@ -131,6 +131,9 @@ class BLEScanner(
     }
 
     fun hasRequiredBlePermissions(): Boolean {
+        val fineLocationGranted = ContextCompat.checkSelfPermission(
+            context, Manifest.permission.ACCESS_FINE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             val scanGranted = ContextCompat.checkSelfPermission(
                 context, Manifest.permission.BLUETOOTH_SCAN
@@ -138,16 +141,13 @@ class BLEScanner(
             val connectGranted = ContextCompat.checkSelfPermission(
                 context, Manifest.permission.BLUETOOTH_CONNECT
             ) == PackageManager.PERMISSION_GRANTED
-            scanGranted && connectGranted
+            scanGranted && connectGranted && fineLocationGranted
         } else {
-            ContextCompat.checkSelfPermission(
-                context, Manifest.permission.ACCESS_FINE_LOCATION
-            ) == PackageManager.PERMISSION_GRANTED
+            fineLocationGranted
         }
     }
 
     fun isLocationEnabledIfNeeded(): Boolean {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) return true
         val lm = context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager ?: return false
         return LocationManagerCompat.isLocationEnabled(lm)
     }

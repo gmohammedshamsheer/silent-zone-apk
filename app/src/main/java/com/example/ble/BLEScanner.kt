@@ -300,7 +300,9 @@ class BLEScanner(
             }
         }
 
-        if (!matchesConfiguredBeacon(fallbackName, deviceAddress, targetBeaconName, targetMacFilter)) {
+        val macOk = targetMacFilter.isEmpty() || deviceAddress.equals(targetMacFilter, ignoreCase = true)
+        val nameMatch = matchesConfiguredBeacon(fallbackName, deviceAddress, targetBeaconName, targetMacFilter)
+        if (!(nameMatch || (isIBeacon(result) && macOk))) {
             return
         }
 
@@ -324,6 +326,11 @@ class BLEScanner(
                 timestampMs = nowMs
             )
         )
+    }
+
+    private fun isIBeacon(result: ScanResult): Boolean {
+        val d = result.scanRecord?.getManufacturerSpecificData(0x004C) ?: return false
+        return d.size >= 23 && d[0] == 0x02.toByte() && d[1] == 0x15.toByte()
     }
 
     companion object {
